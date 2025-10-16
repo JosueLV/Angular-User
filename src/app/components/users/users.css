@@ -1,60 +1,91 @@
-/* users.component.css */
+/* === ESTILO GENERAL === */
+body {
+  background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #2c3e50;
+  margin: 0;
+  padding: 0;
+}
 
 h2 {
   text-align: center;
   margin: 1.5rem 0;
-  color: #2c3e50;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
-.users-table {
-  width: 100%;
-  max-width: 1400px;
-  margin: 1.5rem auto;
-  border-collapse: collapse;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  border-radius: 8px;
-  overflow: hidden;
+  color: #1565c0;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
-.users-table th,
+/* === TABLA DE USUARIOS === */
+.users-table {
+  width: 90%;
+  max-width: 1300px;
+  margin: 2rem auto;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.users-table:hover {
+  transform: scale(1.01);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* === ENCABEZADOS === */
+.users-table th {
+  background-color: #1565c0;
+  color: #ffffff;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  padding: 16px 12px;
+  border-bottom: 3px solid #0d47a1;
+}
+
+/* === CELDAS === */
 .users-table td {
   padding: 14px 12px;
   text-align: left;
-  border-bottom: 1px solid #eaeaea;
-}
-
-.users-table th {
-  background-color: #f8f9fa;
-  color: #2c3e50;
-  font-weight: 600;
-  text-transform: uppercase;
-  font-size: 0.85rem;
-  letter-spacing: 0.5px;
-}
-
-.users-table tr:last-child td {
-  border-bottom: none;
-}
-
-.users-table tr:hover {
-  background-color: #f9fbfd;
-}
-
-.users-table td {
   font-size: 0.95rem;
-  color: #34495e;
+  color: #2c3e50;
+  border-bottom: 1px solid #e0e0e0;
+  transition: background-color 0.2s ease;
 }
 
-/* Responsive: ajustar en pantallas pequeñas */
+/* === FILAS === */
+.users-table tr:nth-child(even) {
+  background-color: #f8f9fa;
+}
+
+.users-table tr:nth-child(odd) {
+  background-color: #ffffff;
+}
+
+/* === EFECTO HOVER === */
+.users-table tr:hover {
+  background-color: #e3f2fd;
+}
+
+/* === RESPONSIVE === */
 @media (max-width: 900px) {
-  .users-table th,
-  .users-table td {
-    padding: 10px 8px;
-    font-size: 0.85rem;
+  .users-table {
+    width: 100%;
+    border-radius: 0;
+    box-shadow: none;
   }
 
-  /* Opcional: ocultar columnas menos críticas en móvil */
+  .users-table th,
+  .users-table td {
+    padding: 10px 6px;
+    font-size: 0.8rem;
+  }
+
+  /* Ocultar columnas menos importantes en móvil */
   .users-table th:nth-child(n+6),
   .users-table td:nth-child(n+6) {
     display: none;
